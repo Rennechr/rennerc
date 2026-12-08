@@ -34,7 +34,7 @@ export const services: readonly Service[] = [
     icon: "chip",
     title: "KI & Prozessoptimierung",
     summary: "Ich untersuche, bei welchen wiederkehrenden Aufgaben sich KI und Automatisierung im Alltag lohnen. Geeignete Abläufe erprobe ich und prüfe sie anhand konkreter Aufgaben.",
-    skills: ["KI-gestützte Softwareentwicklung", "Industrielles KI-Engineering", "Evaluation von KI-Agenten für SPS", "Aufgabenautomatisierung", "Individuelle KI-Workflows", "Analyse von Automatisierungspotenzialen", "Integration digitaler Werkzeuge", "Technologieevaluation"],
+    skills: ["KI-gestützte Softwareentwicklung", "Industrielles KI-Engineering", "Aufgabenautomatisierung", "Individuelle KI-Workflows", "Analyse von Automatisierungspotenzialen", "Integration digitaler Werkzeuge", "Technologieevaluation"],
   },
   {
     id: "web",

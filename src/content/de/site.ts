@@ -22,7 +22,7 @@ export const copy = {
     ["Informatik", "Duales Studium der Informationstechnik (B.Sc.) an der DHBW mit der SICK AG. Weiterführendes Masterstudium Allgemeine Informatik an der Hochschule Aalen."],
     ["Industriesoftware", "Mehrjährige Tätigkeit als Full-Stack-Softwareentwickler bei der SICK AG mit Cloud-Anwendungen, Industrial IoT und digitalen Zwillingen."],
     ["Maschinenbau", "Studium an der Hochschule Esslingen mit Bezug zu Konstruktion und Steuerungstechnik. Praxis im Prototypenbau, Sondermaschinenbau und in der Automatisierung bei der ENDEKO GmbH."],
-    ["Forschung & Selbstständigkeit", "Wissenschaftliche Untersuchung von KI-gestützten Engineering-Prozessen in der industriellen Automatisierung. Eigenständige Kundenprojekte mit RenNovation e.K."],
+    ["Selbstständigkeit", "Eigenständige Kundenprojekte mit RenNovation e.K."],
   ],
   process: [
     ["Problemstellung verstehen", "Wir klären, was heute passiert, wo es hakt und woran wir eine geeignete Lösung erkennen."],

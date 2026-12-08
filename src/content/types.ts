@@ -8,7 +8,7 @@ export type Service = {
   skills: readonly string[];
 };
 
-export type ProjectStatus = "implemented" | "experience" | "research" | "inProgress";
+export type ProjectStatus = "implemented" | "experience" | "inProgress";
 
 export type ProjectImage = {
   src: string;

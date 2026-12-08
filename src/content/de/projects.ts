@@ -3,7 +3,6 @@ import type { Project } from "../types";
 export const projectStatuses = {
   implemented: "Umgesetzt",
   experience: "Projekterfahrung",
-  research: "Wissenschaftliche Untersuchung",
   inProgress: "Laufende Entwicklung",
 } as const;
 
@@ -73,17 +72,17 @@ export const projects: readonly Project[] = [
     icon: "network",
   },
   {
-    slug: "ki-sps-engineering",
-    title: "KI-gestütztes SPS-Engineering",
-    status: "research",
-    discipline: "KI · Industrielle Automatisierung",
-    summary: "Evaluation von KI-Agenten für Engineering-Aufgaben im Siemens TIA Portal.",
-    challenge: "Für den Einsatz im industriellen Engineering ist entscheidend, welche Aufgaben ein KI-Agent zuverlässig bearbeiten kann und wie sich erzeugte SPS-Programme funktional prüfen lassen.",
-    approach: "Engineering-Aufgaben im TIA Portal dienen als Untersuchungsfälle. Die erzeugten Programme werden anhand von Simulationen und funktionalen Anforderungen bewertet.",
-    contribution: "Ich untersuche den Einsatz von KI-Agenten für die SPS-Programmerstellung und befasse mich mit der Anbindung über TIA Portal Openness sowie der funktionalen Validierung.",
-    outcome: "Die wissenschaftliche Untersuchung bewertet Zuverlässigkeit und Automatisierungspotenzial anhand ausgewählter Aufgaben.",
-    technologies: ["Siemens Engineering Agent", "TIA Portal Openness", "SPS-Programmerstellung", "Simulation", "Funktionale Validierung"],
-    icon: "chip",
+    slug: "visuelle-regressionstests",
+    title: "Visuelle Regressionstests für GitLab",
+    status: "inProgress",
+    discipline: "Softwareentwicklung · CI/CD",
+    summary: "Software in Entwicklung, die visuelle Regressionstests in GitLab-Pipelines integriert. Geplant als Abonnement.",
+    challenge: "Änderungen an einer Webanwendung können unbeabsichtigt deren Darstellung verändern, obwohl funktionale Tests weiterhin bestehen. Entwicklungsteams brauchen eine Möglichkeit, solche Abweichungen früh zu erkennen.",
+    approach: "Die Software bindet visuelle Regressionstests in GitLab-Pipelines ein. So können Teams die Darstellung ihrer Anwendung im regulären Entwicklungsablauf prüfen.",
+    contribution: "Ich entwickle die Software und bereite das Angebot als Abonnement vor.",
+    outcome: "Die Software befindet sich in Entwicklung. Das Abonnement ist in Vorbereitung.",
+    technologies: ["GitLab CI/CD", "Visuelle Regressionstests", "Testautomatisierung"],
+    icon: "scan",
   },
   {
     slug: "odonata",
@@ -94,9 +93,10 @@ export const projects: readonly Project[] = [
     challenge: "Ein Flugzeug für Muskelkraft vereint Anforderungen aus Leichtbau, Aerodynamik, Mechanik und Antrieb in einem Gesamtsystem.",
     approach: "Das interdisziplinäre Projekt befasst sich mit einem Flugzeugkonzept, bei dem menschliche Muskelkraft den Antrieb liefert.",
     contribution: "Ich wirkte an dem interdisziplinären Flugzeugentwicklungsprojekt mit.",
-    outcome: "Details zum Entwicklungsstand des Flugzeugs folgen.",
+    outcome: "Aktuelle Projektinformationen sind auf der Website von Odonata zu finden.",
     technologies: ["Muskelkraftantrieb", "Flugzeugkonzeption", "Interdisziplinäre Entwicklung"],
     icon: "plane",
+    link: { href: "https://hpa-odonata.de/", label: "hpa-odonata.de" },
   },
   {
     slug: "individuelle-webentwicklung",
