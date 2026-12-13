@@ -7,8 +7,6 @@ export const siteConfig = {
   portrait: null as { src: string; width: number; height: number } | null,
   imprint: {
     address: "",
-    registerCourt: "",
-    registerNumber: "",
     taxId: "",
   },
 };

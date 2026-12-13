@@ -1,13 +1,12 @@
 export const copy = {
   locale: "de",
   ogLocale: "de_DE",
-  brand: "RenNovation",
-  company: "RenNovation e.K.",
+  company: "RenNovation",
   person: "Christian Renner",
   region: "Region Stuttgart / Esslingen",
   heroTitle: ["Engineering.", "Software.", "Automation."],
   heroDescription: "Ich verbinde Informatik, Maschinenbau und Automatisierungstechnik, um individuelle Lösungen für komplexe technische Herausforderungen zu entwickeln.",
-  description: "Christian Renner und RenNovation e.K. entwickeln individuelle Lösungen für Software, Maschinenbau, Automatisierung und industrielle Prozesse in der Region Stuttgart und Esslingen.",
+  description: "Christian Renner entwickelt mit RenNovation individuelle Lösungen für Software, Maschinenbau, Automatisierung und industrielle Prozesse in der Region Stuttgart und Esslingen.",
   nav: [
     { href: "#leistungen", label: "Leistungen" },
     { href: "#projekte", label: "Projekte" },
@@ -22,7 +21,7 @@ export const copy = {
     ["Informatik", "Duales Studium der Informationstechnik (B.Sc.) an der DHBW mit der SICK AG. Weiterführendes Masterstudium Allgemeine Informatik an der Hochschule Aalen."],
     ["Industriesoftware", "Mehrjährige Tätigkeit als Full-Stack-Softwareentwickler bei der SICK AG mit Cloud-Anwendungen, Industrial IoT und digitalen Zwillingen."],
     ["Maschinenbau", "Studium an der Hochschule Esslingen mit Bezug zu Konstruktion und Steuerungstechnik. Praxis im Prototypenbau, Sondermaschinenbau und in der Automatisierung bei der ENDEKO GmbH."],
-    ["Selbstständigkeit", "Eigenständige Kundenprojekte mit RenNovation e.K."],
+    ["Selbstständigkeit", "Eigenständige Kundenprojekte mit RenNovation."],
   ],
   process: [
     ["Problemstellung verstehen", "Wir klären, was heute passiert, wo es hakt und woran wir eine geeignete Lösung erkennen."],
@@ -32,6 +31,7 @@ export const copy = {
     ["Testen und optimieren", "Wir prüfen die Lösung anhand der vereinbarten Anforderungen und passen sie für den Einsatz an."],
   ],
   contact: {
+    subject: "Projektanfrage an RenNovation",
     intro: "Schildern Sie kurz, was technisch gelöst werden soll. Eine Beschreibung des heutigen Ablaufs und des gewünschten Ergebnisses reicht für den Einstieg.",
     pending: "Geschäftliche E-Mail-Adresse folgt.",
     localDraft: "Sie können Ihre Anfrage als Textdatei speichern. Die Eingaben bleiben bis dahin in Ihrem Browser.",

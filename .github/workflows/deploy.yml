@@ -1,0 +1,75 @@
+name: Deploy to netcup
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-netcup
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+      - run: npm run typecheck
+
+      - name: Statischen Export bauen
+        run: npm run build
+        env:
+          NEXT_PUBLIC_CONTACT_EMAIL: info@rennerc.de
+          NEXT_PUBLIC_SITE_URL: https://rennerc.de
+
+      - name: Export prüfen
+        shell: bash
+        run: |
+          for file in out/index.html out/impressum/index.html out/404.html out/.htaccess; do
+            if [[ ! -f "$file" ]]; then
+              printf 'Datei fehlt im Export: %s\n' "$file" >&2
+              exit 1
+            fi
+          done
+
+          grep_status=0
+          grep -rlF -e 'e.K.' -e 'Registergericht' out/ || grep_status=$?
+          case "$grep_status" in
+            0) echo 'Der Export enthält veraltete Unternehmensangaben.' >&2; exit 1 ;;
+            1) ;;
+            *) echo 'Der Export konnte nicht durchsucht werden.' >&2; exit "$grep_status" ;;
+          esac
+
+      - name: Per SFTP nach /httpdocs/ deployen
+        shell: bash
+        env:
+          NETCUP_SFTP_HOST: ${{ secrets.NETCUP_SFTP_HOST }}
+          NETCUP_SFTP_USER: ${{ secrets.NETCUP_SFTP_USER }}
+          NETCUP_SFTP_PASSWORD: ${{ secrets.NETCUP_SFTP_PASSWORD }}
+        run: |
+          for secret in NETCUP_SFTP_HOST NETCUP_SFTP_USER NETCUP_SFTP_PASSWORD; do
+            if [[ -z "${!secret:-}" ]]; then
+              printf 'Erforderliches GitHub-Secret fehlt: %s\n' "$secret" >&2
+              exit 1
+            fi
+          done
+
+          sudo apt-get update && sudo apt-get install -y lftp || exit $?
+
+          LFTP_PASSWORD="$NETCUP_SFTP_PASSWORD" lftp --user "$NETCUP_SFTP_USER" --env-password -e '
+            set cmd:fail-exit yes
+            set sftp:auto-confirm yes
+            set net:max-retries 3
+            mirror -R --delete --verbose out/ /httpdocs/
+            exit
+          ' "sftp://$NETCUP_SFTP_HOST"

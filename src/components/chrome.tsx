@@ -8,7 +8,7 @@ export function Brand() {
   return (
     <a className="brand" href="/" aria-label={`${copy.company} – Startseite`}>
       <span className="brand-mark" aria-hidden="true"><i /><i /><i /></span>
-      <span>{copy.brand}<small> e.K.</small></span>
+      <span>{copy.company}</span>
     </a>
   );
 }
@@ -33,7 +33,7 @@ export function Footer() {
   return (
     <footer className="site-footer">
       <div className="frame footer-inner">
-        <div><Brand /><p>{copy.person} · {copy.region}</p></div>
+        <div><Brand /><p>Inhaber: {copy.person} · {copy.region}</p></div>
         <nav aria-label="Rechtliches und Kontakt">
           <a href="/#kontakt">Kontakt</a>
           <a href="/impressum/">Impressum</a>

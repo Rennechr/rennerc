@@ -50,7 +50,6 @@ section[id] { scroll-margin-top: 5.5rem; }
 .site-header { border-bottom: 1px solid var(--line); position: sticky; top: 0; background: var(--paper); z-index: 5; }
 .header-inner { min-height: 4.8rem; display: flex; align-items: center; justify-content: space-between; gap: 1.2rem; }
 .brand { display: inline-flex; gap: .58rem; align-items: center; width: fit-content; text-decoration: none; font-size: 1.27rem; font-weight: 825; letter-spacing: -.06em; white-space: nowrap; }
-.brand small { font-size: .72em; font-weight: 650; letter-spacing: -.025em; }
 .brand-mark { display: grid; width: 2rem; height: 2rem; place-items: center; background: var(--ink); position: relative; }
 .brand-mark i { width: .68rem; height: .14rem; transform: skewX(-38deg) rotate(-45deg); background: var(--white); position: absolute; }
 .brand-mark i:nth-child(1) { margin: -.38rem .42rem 0 0; }

@@ -23,7 +23,7 @@ export function ContactForm({ email, contact }: { email: string | null; contact:
       return;
     }
 
-    const subject = "Projektanfrage an RenNovation e.K.";
+    const { subject } = contact;
     const body = [
       `Name: ${String(data.get("name") ?? "").trim()}`,
       `E-Mail: ${String(data.get("email") ?? "").trim()}`,
