@@ -250,7 +250,6 @@ details summary:hover { color: var(--orange-text); }
 .legal-page h1 { margin-bottom: 1.4rem; }
 .legal-page h2 { margin-top: 1.3rem; }
 .legal-page p + p { margin-top: .6rem; }
-.legal-page .legal-note { padding: .75rem 1rem; border-left: 3px solid var(--orange-text); background: var(--faint); }
 .legal-page dt { font-weight: 750; }
 .legal-page dd { margin-left: 0; }
 .legal-page .button { margin-top: 1rem; }

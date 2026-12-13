@@ -47,4 +47,4 @@ Hinterlegen Sie unter **Settings → Secrets and variables → Actions** diese R
 ## Öffentliche Fassung vorbereiten
 
 - Die Kontaktmaske erzeugt aus den Eingaben einen lokalen Textentwurf zum Download. Sobald eine E-Mail-Adresse eingetragen ist, öffnet sie einen vorausgefüllten E-Mail-Entwurf im E-Mail-Programm. Der Versand erfolgt dort.
-- Ergänzen Sie die Geschäftsanschrift in `src/site-config.ts` sowie die offenen Angaben zur Speicherdauer der Server-Logfiles, zu Projektanfragen und zu Betroffenenrechten in der Datenschutzerklärung. Setzen Sie bei Bedarf anschließend die Indexierung der rechtlichen Seiten in den Seitenmetadaten frei.
+- Die Geschäftsanschrift ist in `src/site-config.ts` hinterlegt und erscheint im Impressum und in der Datenschutzerklärung. Pflegen Sie die Datenschutzerklärung in `src/app/datenschutz/page.tsx`, wenn sich die beschriebenen Abläufe ändern.

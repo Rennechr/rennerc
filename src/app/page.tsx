@@ -80,7 +80,7 @@ export default function Home() {
         <div className="frame about-grid">
           <figure className="portrait">
             {siteConfig.portrait ? <img {...siteConfig.portrait} alt={copy.person} loading="lazy" decoding="async" /> : (
-              <><div className="portrait-initials" aria-hidden="true">CR</div><figcaption className="visual-caption">Porträtfoto folgt</figcaption></>
+              <div className="portrait-initials" aria-hidden="true">CR</div>
             )}
           </figure>
           <div className="about-copy">
@@ -135,7 +135,9 @@ export default function Home() {
             <p>{copy.contact.intro}</p>
             <ul className="contact-links">
               <li><MapPin size={18} aria-hidden="true" />{copy.region}</li>
-              <li><Mail size={18} aria-hidden="true" />{siteConfig.contactEmail ? <a href={`mailto:${siteConfig.contactEmail}`}>{siteConfig.contactEmail}</a> : <span>{copy.contact.pending}</span>}</li>
+              {siteConfig.contactEmail && (
+                <li><Mail size={18} aria-hidden="true" /><a href={`mailto:${siteConfig.contactEmail}`}>{siteConfig.contactEmail}</a></li>
+              )}
             </ul>
           </div>
           <ContactForm email={siteConfig.contactEmail} contact={copy.contact} />

@@ -6,7 +6,7 @@ export const siteConfig = {
   origin: canonicalUrl ? new URL(canonicalUrl).origin : null,
   portrait: null as { src: string; width: number; height: number } | null,
   imprint: {
-    address: "",
+    address: "Seitenstraße 34, 73734 Esslingen",
     taxId: "",
   },
 };

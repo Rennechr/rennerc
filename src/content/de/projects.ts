@@ -21,7 +21,7 @@ export const projects: readonly Project[] = [
     icon: "scan",
     image: {
       src: "/images/fischsortierung.webp", smallSrc: "/images/fischsortierung-small.webp", width: 1440, height: 960,
-      alt: "Illustration einer industriellen Förderstrecke mit Fischen und Kamerasystem", caption: "Illustration · Platzhalter",
+      alt: "Illustration einer industriellen Förderstrecke mit Fischen und Kamerasystem", caption: "Illustration",
     },
   },
   {
@@ -38,7 +38,7 @@ export const projects: readonly Project[] = [
     icon: "robot",
     image: {
       src: "/images/glasbearbeitung.webp", smallSrc: "/images/glasbearbeitung-small.webp", width: 1440, height: 960,
-      alt: "Illustration eines Industrieroboters an einer Glasfläche", caption: "Illustration · Platzhalter",
+      alt: "Illustration eines Industrieroboters an einer Glasfläche", caption: "Illustration",
     },
   },
   {
@@ -55,7 +55,7 @@ export const projects: readonly Project[] = [
     icon: "box",
     image: {
       src: "/images/vakuumspannung.webp", smallSrc: "/images/vakuumspannung-small.webp", width: 1440, height: 960,
-      alt: "Illustration einer gefrästen Vakuumspannplatte mit Rasterstruktur", caption: "Illustration · Platzhalter",
+      alt: "Illustration einer gefrästen Vakuumspannplatte mit Rasterstruktur", caption: "Illustration",
     },
   },
   {

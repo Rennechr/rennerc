@@ -33,7 +33,7 @@ export function Illustration({
 }
 
 export function ProjectVisual({ project, sizes }: { project: Pick<ProjectPreview, "image" | "icon">; sizes: string }) {
-  const caption = project.image ? project.image.caption : "Projektbild folgt";
+  const caption = project.image?.caption;
   return (
     <figure className={`project-visual ${project.image ? "" : "project-diagram"}`}>
       {project.image ? <Illustration {...project.image} sizes={sizes} /> : (

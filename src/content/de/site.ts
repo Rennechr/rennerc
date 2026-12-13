@@ -33,7 +33,6 @@ export const copy = {
   contact: {
     subject: "Projektanfrage an RenNovation",
     intro: "Schildern Sie kurz, was technisch gelöst werden soll. Eine Beschreibung des heutigen Ablaufs und des gewünschten Ergebnisses reicht für den Einstieg.",
-    pending: "Geschäftliche E-Mail-Adresse folgt.",
     localDraft: "Sie können Ihre Anfrage als Textdatei speichern. Die Eingaben bleiben bis dahin in Ihrem Browser.",
     withEmail: "Die Schaltfläche öffnet Ihren E-Mail-Entwurf. Sie versenden ihn anschließend in Ihrem E-Mail-Programm.",
     draftReady: "Ihre Anfrage steht als Textdatei zum Download bereit.",
