@@ -57,19 +57,92 @@ jobs:
           NETCUP_SFTP_USER: ${{ secrets.NETCUP_SFTP_USER }}
           NETCUP_SFTP_PASSWORD: ${{ secrets.NETCUP_SFTP_PASSWORD }}
         run: |
-          for secret in NETCUP_SFTP_HOST NETCUP_SFTP_USER NETCUP_SFTP_PASSWORD; do
-            if [[ -z "${!secret:-}" ]]; then
-              printf 'Erforderliches GitHub-Secret fehlt: %s\n' "$secret" >&2
-              exit 1
-            fi
+          trim_whitespace() {
+            local value=$1
+            value=${value#"${value%%[![:space:]]*}"}
+            value=${value%"${value##*[![:space:]]}"}
+            printf '%s' "$value"
+          }
+
+          trim_secret() {
+            local value
+            value=$(trim_whitespace "$1")
+            case $value in
+              \"*\"|\'*\') trim_whitespace "${value:1:-1}" ;;
+              *) printf '%s' "$value" ;;
+            esac
+          }
+
+          host=$(trim_secret "${NETCUP_SFTP_HOST:-}")
+          user=$(trim_secret "${NETCUP_SFTP_USER:-}")
+          password=$(trim_secret "${NETCUP_SFTP_PASSWORD:-}")
+
+          host_length=${#host}
+          had_protocol=nein
+          had_path=nein
+          case ${host,,} in
+            sftp://*|ssh://*|ftp://*|ftps://*)
+              had_protocol=ja
+              host=${host#*://}
+              ;;
+          esac
+          if [[ $host == */* ]]; then
+            had_path=ja
+            host=${host%%/*}
+          fi
+          host=$(trim_whitespace "$host")
+
+          host_pattern='([a-zA-Z0-9_][a-zA-Z0-9._-]*|\[[a-fA-F0-9:.]+\])'
+          port=
+          if [[ $host =~ ^$host_pattern[[:space:]]*:[[:space:]]*([0-9]+)$ ]]; then
+            host=${BASH_REMATCH[1]}
+            port=${BASH_REMATCH[2]}
+          fi
+
+          is_ipv4=nein
+          octet='(25[0-5]|2[0-4][0-9]|1[0-9]{2}|[1-9]?[0-9])'
+          if [[ $host =~ ^$octet(\.$octet){3}$ ]]; then
+            is_ipv4=ja
+          fi
+          printf 'SFTP-Diagnose: Hostlänge=%s, IPv4=%s, Protokoll-Präfix=%s, Pfad=%s, Userlänge=%s, Passwortlänge=%s\n' \
+            "$host_length" "$is_ipv4" "$had_protocol" "$had_path" "${#user}" "${#password}"
+
+          if [[ ! $host =~ ^$host_pattern$ ]]; then
+            printf '%s\n' 'NETCUP_SFTP_HOST ist leer oder ungueltig' >&2
+            exit 1
+          fi
+          if [[ -z $user || $user == *$'\r'* || $user == *$'\n'* ]]; then
+            printf '%s\n' 'NETCUP_SFTP_USER ist leer oder ungueltig' >&2
+            exit 1
+          fi
+          if [[ -z $password ]]; then
+            printf '%s\n' 'Erforderliches GitHub-Secret fehlt: NETCUP_SFTP_PASSWORD' >&2
+            exit 1
+          fi
+
+          # lftp und SSH können bereinigte Verbindungsdaten in Fehlern ausgeben.
+          masked_host=${host#\[}
+          masked_host=${masked_host%\]}
+          for value in "$masked_host" "$port" "$user" "$password"; do
+            [[ -n $value ]] || continue
+            value=${value//%/%25}
+            value=${value//$'\r'/%0D}
+            value=${value//$'\n'/%0A}
+            printf '::add-mask::%s\n' "$value"
           done
 
           sudo apt-get update && sudo apt-get install -y lftp || exit $?
 
-          LFTP_PASSWORD="$NETCUP_SFTP_PASSWORD" lftp --user "$NETCUP_SFTP_USER" --env-password -e '
-            set cmd:fail-exit yes
-            set sftp:auto-confirm yes
-            set net:max-retries 3
-            mirror -R --delete --verbose out/ /httpdocs/
-            exit
-          ' "sftp://$NETCUP_SFTP_HOST"
+          lftp_user=${user//\\/\\\\}
+          lftp_user=${lftp_user//\"/\\\"}
+          {
+            printf '%s\n' 'set cmd:fail-exit yes' 'set cmd:verify-path yes' \
+              'set sftp:auto-confirm yes' 'set net:max-retries 3'
+            printf 'open --user "%s" --env-password' "$lftp_user"
+            if [[ -n $port ]]; then
+              printf ' -p %s' "$port"
+            fi
+            printf ' "sftp://%s"\n' "$host"
+            printf '%s\n' 'pwd > /dev/null' 'cd /httpdocs' \
+              'mirror -R --delete --verbose out/ /httpdocs/' 'exit'
+          } | LFTP_PASSWORD="$password" lftp
