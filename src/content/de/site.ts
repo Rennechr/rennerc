@@ -18,7 +18,7 @@ export const copy = {
     "Mich interessieren Aufgaben, bei denen der Lösungsweg noch offen ist. Ich arbeite mich in den Prozess ein, entwickle Ansätze und prüfe sie am Modell, in der Simulation oder am Prototyp. Dabei stehen Funktion, Aufwand und Wirtschaftlichkeit im Mittelpunkt.",
   ],
   background: [
-    ["Informatik", "Duales Studium der Informationstechnik (B.Sc.) an der DHBW mit der SICK AG. Weiterführendes Masterstudium Allgemeine Informatik an der Hochschule Aalen."],
+    ["Informatik", "Duales Studium der Informationstechnik (B.Sc.) an der DHBW mit der SICK AG."],
     ["Industriesoftware", "Mehrjährige Tätigkeit als Full-Stack-Softwareentwickler bei der SICK AG mit Cloud-Anwendungen, Industrial IoT und digitalen Zwillingen."],
     ["Maschinenbau", "Studium an der Hochschule Esslingen mit Bezug zu Konstruktion und Steuerungstechnik. Praxis im Prototypenbau, Sondermaschinenbau und in der Automatisierung bei der ENDEKO GmbH."],
     ["Selbstständigkeit", "Eigenständige Kundenprojekte mit RenNovation."],
